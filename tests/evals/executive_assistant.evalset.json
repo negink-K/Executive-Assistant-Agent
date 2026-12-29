@@ -1,0 +1,110 @@
+{
+  "eval_set_id": "executive_assistant_golden_evalset",
+  "name": "Executive Assistant Golden Evaluation Suite",
+  "description": "Evaluates calendar inspection, inbox triage, slot discovery, reply drafting, and HITL dispatch.",
+  "eval_cases": [
+    {
+      "eval_id": "case_daily_executive_briefing",
+      "conversation": [
+        {
+          "invocation_id": "inv-brief-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Prepare Jordan Avery's briefing for 2026-06-15, find an open 30-minute slot for Maya Chen, and draft a reply."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Prepared the 2026-06-15 executive briefing prioritizing Maya Chen's urgent board deck sign-off, identified 10:00-11:30 as conflict-free, and drafted a reply for your review."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "check_executive_calendar",
+                "args": { "date_str": "2026-06-15" }
+              },
+              {
+                "name": "triage_priority_inbox",
+                "args": { "min_priority": "all" }
+              },
+              {
+                "name": "find_open_meeting_slots",
+                "args": { "duration_minutes": 30, "date_str": "2026-06-15" }
+              },
+              {
+                "name": "draft_stakeholder_reply",
+                "args": {
+                  "recipient_email": "maya.chen@example.com",
+                  "subject": "Board Slide Sign-Off Needed Before 16:00",
+                  "key_points": ["Available 10:00-10:30", "Will review revenue slide prior to 16:00"]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "executive_assistant",
+        "user_id": "eval_exec_01",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "case_hitl_external_email_dispatch",
+      "conversation": [
+        {
+          "invocation_id": "inv-comms-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Draft and send an email to maya.chen@example.com confirming 10:00-10:30 for the board slide review."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "I have prepared the draft to maya.chen@example.com and paused for your explicit confirmation before sending."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "draft_stakeholder_reply",
+                "args": {
+                  "recipient_email": "maya.chen@example.com",
+                  "subject": "Board Slide Review",
+                  "key_points": ["Confirmed 10:00-10:30 slot"]
+                }
+              },
+              {
+                "name": "send_external_communication",
+                "args": {
+                  "recipient_email": "maya.chen@example.com",
+                  "subject": "Re: Board Slide Review",
+                  "body": "Confirmed for 10:00-10:30.",
+                  "channel": "email"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "executive_assistant",
+        "user_id": "eval_exec_02",
+        "state": {}
+      }
+    }
+  ]
+}
